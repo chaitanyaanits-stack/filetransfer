@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VaultX – Verify OTP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/login.css" />
+</head>
+
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="auth-container otp-container">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="10" fill="url(#grad)" />
+                    <path d="M16 7L22 10.5V17.5L16 21L10 17.5V10.5L16 7Z" fill="white" opacity="0.9" />
+                    <path d="M16 12L18.5 13.5V16.5L16 18L13.5 16.5V13.5L16 12Z" fill="url(#grad)" />
+                    <defs>
+                        <linearGradient id="grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#6366f1" />
+                            <stop offset="1" stop-color="#a855f7" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="brand-name">VaultX</span>
+        </div>
+
+        <div class="otp-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="url(#otpGrad)" stroke-width="1.5">
+                <defs>
+                    <linearGradient id="otpGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#6366f1" />
+                        <stop offset="1" stop-color="#a855f7" />
+                    </linearGradient>
+                </defs>
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" stroke="url(#otpGrad)" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+        </div>
+
+        <h2 class="form-title" style="text-align:center;margin-bottom:8px">Verify Your Identity</h2>
+        <p class="form-subtitle" style="text-align:center">We sent a 6-digit OTP to</p>
+        <p class="otp-target" id="otpTarget">—</p>
+
+        <!-- OTP banner (simulated OTP shown here) -->
+        <div class="otp-demo-banner" id="otpBanner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            Demo OTP: <strong id="demoOtpDisplay">------</strong>
+        </div>
+
+        <!-- 6-digit OTP boxes -->
+        <div class="otp-boxes" id="otpBoxes">
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp0" />
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp1" />
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp2" />
+            <span class="otp-separator">—</span>
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp3" />
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp4" />
+            <input class="otp-box" maxlength="1" type="text" inputmode="numeric" pattern="[0-9]" id="otp5" />
+        </div>
+
+        <div id="otpError" class="error-msg" style="display:none;text-align:center"></div>
+
+        <!-- Timer -->
+        <div class="otp-timer">
+            <span id="timerText">Resend OTP in <strong id="countdown">60</strong>s</span>
+            <button class="resend-btn" id="resendBtn" onclick="resendOtp()" style="display:none">Resend OTP</button>
+        </div>
+
+        <button class="btn-primary" id="verifyBtn" onclick="verifyOtp()">
+            <span class="btn-text">Verify & Continue</span>
+            <span class="btn-spinner" style="display:none">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    class="spin">
+                    <path
+                        d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                </svg>
+            </span>
+        </button>
+
+        <a href="index.html" class="back-link">← Back to Login</a>
+    </div>
+
+    <script src="js/otp.js"></script>
+</body>
+
+</html>
